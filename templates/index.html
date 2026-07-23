@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation AI Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Presentation AI</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="interview-view">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Interview Mode</span>
+                </li>
+                <li data-target="presentation-view" class="disabled" id="nav-presentation">
+                    <i class="fa-solid fa-file-powerpoint"></i>
+                    <span>Presentation</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span>System Ready</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- VIEW 1: Interview Mode -->
+            <section id="interview-view" class="view-section active">
+                <div class="view-header">
+                    <h1>AI Interview</h1>
+                    <p>Ngobrol dengan Asisten AI untuk mengumpulkan konteks presentasi.</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages will be injected here -->
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Ketik pesan Anda di sini (Ketik 'selesai' jika sudah cukup)..." autocomplete="off">
+                        <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                
+                <div id="loading-overlay" class="loading-overlay hidden">
+                    <div class="spinner"></div>
+                    <p id="loading-text">Memproses...</p>
+                </div>
+            </section>
+
+            <!-- VIEW 2: Presentation Generated -->
+            <section id="presentation-view" class="view-section hidden">
+                <div class="view-header flex-header">
+                    <div>
+                        <h1>Generated Presentation</h1>
+                        <p id="presentation-meta">Total Slides: 0 | Duration: ~0 mins</p>
+                    </div>
+                    <button class="btn btn-primary" id="download-btn"><i class="fa-solid fa-download"></i> Download JSON</button>
+                </div>
+
+                <div class="presentation-layout">
+                    <!-- Slides List (Left) -->
+                    <div class="slides-list" id="slides-list">
+                        <!-- Slides thumbnail list -->
+                    </div>
+
+                    <!-- Slide Detail & Revision (Right) -->
+                    <div class="slide-detail-panel">
+                        <div class="slide-preview" id="slide-preview">
+                            <div class="empty-state">Select a slide to preview</div>
+                        </div>
+
+                        <div class="revision-container">
+                            <h3>Revisi Presentasi</h3>
+                            <p class="text-small text-muted">Contoh: "Ubah judul slide 1", "Tambahkan slide tentang kompetitor"</p>
+                            <div class="chat-input-container mt-2">
+                                <input type="text" id="revise-input" placeholder="Ketik instruksi revisi..." autocomplete="off">
+                                <button id="revise-btn"><i class="fa-solid fa-wand-sparkles"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

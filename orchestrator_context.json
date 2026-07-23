@@ -1,0 +1,138 @@
+{
+  "project_name": "CampusEats - Kantin Digital",
+  "project_description": "Aplikasi pemesanan makanan kantin kampus dengan sistem pre-order dan pembayaran digital untuk mengurangi antrian.",
+
+  "business_analyst_agent": {
+    "problem_statement": "Mahasiswa menghabiskan 15-20 menit mengantre saat jam istirahat, menyebabkan keterlambatan kelas berikutnya.",
+    "user_stories": [
+      "Sebagai mahasiswa, saya ingin memesan makanan sebelum jam istirahat agar tidak perlu mengantre.",
+      "Sebagai penjual kantin, saya ingin melihat daftar pesanan masuk secara real-time.",
+      "Sebagai admin kampus, saya ingin melihat laporan transaksi harian per kantin."
+    ],
+    "stakeholders": ["Mahasiswa", "Penjual Kantin", "Admin Kampus", "Bagian Keuangan"]
+  },
+
+  "product_manager_agent": {
+    "vision": "Menjadi platform pemesanan makanan kantin nomor satu di lingkungan kampus dalam 1 tahun.",
+    "mvp_features": [
+      "Pre-order makanan dengan slot waktu pengambilan",
+      "Pembayaran digital (QRIS/e-wallet kampus)",
+      "Dashboard penjual untuk kelola menu & pesanan",
+      "Notifikasi status pesanan"
+    ],
+    "roadmap": [
+      {"phase": "Fase 1 (MVP)", "duration": "6 minggu", "focus": "Pre-order & pembayaran dasar"},
+      {"phase": "Fase 2", "duration": "4 minggu", "focus": "Rating, promo, multi-kantin"},
+      {"phase": "Fase 3", "duration": "4 minggu", "focus": "Analitik & rekomendasi AI"}
+    ]
+  },
+
+  "project_planner_agent": {
+    "sprint_count": 6,
+    "sprint_length_weeks": 2,
+    "current_sprint": "Sprint 3 - Integrasi Pembayaran",
+    "milestones": [
+      {"name": "Desain Selesai", "status": "done"},
+      {"name": "Backend Core API", "status": "in_progress"},
+      {"name": "Integrasi Pembayaran", "status": "in_progress"},
+      {"name": "UAT & Rilis Beta", "status": "planned"}
+    ]
+  },
+
+  "system_analyst_agent": {
+    "srs_summary": "Sistem terdiri dari 3 aktor utama (Mahasiswa, Penjual, Admin) dengan 12 use case utama, mencakup autentikasi, manajemen menu, pemesanan, dan pembayaran."
+  },
+
+  "software_architect_agent": {
+    "architecture_style": "Microservices dengan API Gateway",
+    "components": [
+      "Auth Service (JWT, SSO kampus)",
+      "Order Service",
+      "Payment Service (integrasi QRIS)",
+      "Notification Service",
+      "Admin Reporting Service"
+    ],
+    "tech_stack": {
+      "backend": "Node.js (NestJS)",
+      "frontend": "React + TypeScript",
+      "mobile": "Flutter",
+      "database": "PostgreSQL + Redis (cache)",
+      "infra": "Docker, Kubernetes, GitHub Actions"
+    }
+  },
+
+  "database_designer_agent": {
+    "main_entities": ["User", "Kantin", "Menu", "Order", "OrderItem", "Payment", "Notification"],
+    "notes": "Relasi Order-OrderItem bersifat one-to-many, Payment terhubung 1-1 ke Order."
+  },
+
+  "api_designer_agent": {
+    "key_endpoints": [
+      "POST /auth/login",
+      "GET /menus?kantin_id=",
+      "POST /orders",
+      "POST /payments/checkout",
+      "GET /admin/reports/daily"
+    ],
+    "spec_format": "OpenAPI 3.0"
+  },
+
+  "ui_designer_agent": {
+    "screens": ["Login", "Daftar Kantin", "Menu & Keranjang", "Checkout", "Status Pesanan", "Dashboard Penjual"],
+    "design_system": "Material Design 3, palet warna hijau-oranye (identitas kampus)"
+  },
+
+  "ux_designer_agent": {
+    "key_flow": "Login -> Pilih Kantin -> Pilih Menu -> Tambah Keranjang -> Pilih Slot Waktu -> Bayar -> Notifikasi Siap Diambil",
+    "usability_goal": "Proses pemesanan selesai dalam kurang dari 90 detik"
+  },
+
+  "backend_developer_agent": {
+    "progress": "70% - Order Service dan Auth Service selesai, Payment Service masih dalam pengujian integrasi QRIS."
+  },
+
+  "frontend_developer_agent": {
+    "progress": "60% - Halaman menu dan checkout selesai, dashboard penjual masih dikerjakan."
+  },
+
+  "mobile_developer_agent": {
+    "progress": "40% - Skeleton app dan navigasi selesai, integrasi API sedang berjalan."
+  },
+
+  "ai_engineer_agent": {
+    "feature": "Rekomendasi menu berbasis riwayat pesanan (direncanakan Fase 3)",
+    "status": "planned"
+  },
+
+  "devops_agent": {
+    "ci_cd": "GitHub Actions untuk build & test otomatis setiap push ke main",
+    "deployment": "Kubernetes cluster di GCP, staging & production terpisah",
+    "monitoring": "Prometheus + Grafana"
+  },
+
+  "unit_testing_agent": {
+    "coverage_percent": 78,
+    "notes": "Order Service dan Auth Service sudah di atas target 80%, Payment Service masih 55%."
+  },
+
+  "integration_testing_agent": {
+    "status": "Skenario checkout end-to-end sudah lulus 18 dari 20 test case."
+  },
+
+  "security_agent": {
+    "audit_findings": [
+      "Rate limiting sudah diterapkan di endpoint login",
+      "Perlu enkripsi tambahan pada penyimpanan token pembayaran",
+      "Belum ada audit log untuk aksi admin"
+    ],
+    "risk_level": "Medium"
+  },
+
+  "code_reviewer_agent": {
+    "summary": "Kualitas kode secara umum baik, beberapa duplikasi logic validasi ditemukan di Order dan Payment Service, direkomendasikan diekstrak jadi shared utility."
+  },
+
+  "documentation_agent": {
+    "status": "README dan API docs (Swagger) sudah tersedia, panduan deployment masih draft."
+  }
+}
